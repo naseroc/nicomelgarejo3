@@ -89,7 +89,7 @@ const config = {
       title: 'Nico Melgarejo',
       logo: {
         alt: 'Nicomelgarejo Logo',
-        src: 'img/logo-nico.png',
+        src: 'img/nm_circulo.png',
       },
       items: [
         {
