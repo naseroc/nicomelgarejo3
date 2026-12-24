@@ -11,21 +11,23 @@ questions.forEach((q, i) => {
 });
 // "Clave: A" o "El clavijero indica..." solo repiten la clave.
 const explica = (q: Pregunta) => (q.explanation && !/^(clave:|(el )?clavijero)/i.test(q.explanation) ? q.explanation : '');
+const { html, trazos } = mates(questions.flatMap((q) => [q.question, ...q.options, explica(q)]), 'q');
 ---
 <mini-ensayo class="ensayo">
   <h2>{title}</h2>
   <p>{description}</p>
   <p><b>{theme}</b>, {questions.length} preguntas, {duration} minutos</p>
+  <Fragment set:html={trazos} />
   <form novalidate>
     {questions.map((q, i) => (
       <fieldset class="pregunta" data-clave={q.correctIndex}>
         <legend>Pregunta {i + 1}</legend>
-        <div class="enunciado" set:html={mates(q.question)} />
+        <div class="enunciado" set:html={html(q.question)} />
         {q.imageUrl && <img src={q.imageUrl} alt={q.imageAlt || `Figura de la pregunta ${i + 1}`} loading="lazy" />}
         {q.options.map((o, j) => (
-          <label class="op"><input type="radio" name={`p${i}`} value={j} /><span class="letra">{letra(j)}</span><span set:html={mates(o)} /><span class="marca"></span></label>
+          <label class="op"><input type="radio" name={`p${i}`} value={j} /><span class="letra">{letra(j)}</span><span set:html={html(o)} /><span class="marca"></span></label>
         ))}
-        <div class="fb" hidden><p class="res"></p>{explica(q) && <p set:html={mates(explica(q))} />}</div>
+        <div class="fb" hidden><p class="res"></p>{explica(q) && <p set:html={html(explica(q))} />}</div>
       </fieldset>
     ))}
     <p class="puntaje" role="status" tabindex="-1"></p>

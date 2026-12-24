@@ -12,7 +12,13 @@ Todo el contenido son archivos de texto. También puedes crearlos y editarlos de
 | Un proyecto | `proyectos/mi-proyecto.mdx` | Copia `proyectos/_plantilla.mdx`. Si escribes texto bajo el encabezado, el proyecto tiene su propia página. |
 | Una clase | `docs/PAES M1/...` | El menú se arma solo con las carpetas. El número inicial define el orden. |
 
-Las fórmulas van entre `$...$` o `$$...$$`. Los mini ensayos usan `<PAESQuiz ... />`, sin importar nada. En ellos, el signo peso de un precio se escribe `\\$36.000`, y una fórmula mal escrita o una clave que no existe detienen la publicación.
+Las fórmulas van entre `$...$` o `$$...$$`. MathJax 4 las convierte en dibujos al compilar, así que el navegador no carga nada extra. La configuración está en `src/lib/mathjax.mjs`:
+
+- `0,79` se compone con coma decimal. Dentro de paréntesis, corchetes o llaves visibles la coma separa, como en `(3,4)`; ahí un decimal se escribe `0{,}5`.
+- Funcionan `\sen`, `\tg`, `\cosec`, `\cotg`, `\mcm` y `\mcd`.
+- Un comando desconocido detiene la publicación y muestra la fórmula con el error.
+
+Los mini ensayos usan `<PAESQuiz ... />`, sin importar nada. En ellos, el signo peso de un precio se escribe `\\$36.000`, y una fórmula mal escrita o una clave que no existe detienen la publicación.
 
 ## Material reservado
 

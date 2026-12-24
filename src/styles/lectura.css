@@ -35,9 +35,24 @@
 .admonicion>*+*{margin-top:.7em}
 .video-container{position:relative;aspect-ratio:16/9;background:var(--ink);border-radius:10px;overflow:hidden;margin-block:1.5em}
 .video-container iframe{position:absolute;inset:0;width:100%;height:100%}
-.katex{font-size:1.12em}
-.katex-display{overflow-x:auto;overflow-y:hidden;padding-block:4px;margin-block:1.2em}
-.katex-display>.katex{font-size:1.15em}
+/* Fórmulas de MathJax. mjx-break es el punto donde una fórmula puede cortarse: estas reglas son las de MathJax 4.1 */
+mjx-container{direction:ltr;white-space:nowrap}
+mjx-container>svg{display:inline-block;overflow:visible;min-width:1px;min-height:1px}
+/* Un trozo sin operadores donde cortar, más ancho que el teléfono, se achica hasta caber. */
+:is(p,li)>mjx-container:not([display])>svg{max-width:100%;height:auto}
+mjx-container[display=true]{display:block;text-align:center;margin-block:1.2em;padding-block:6px;overflow-x:auto;overflow-y:hidden}
+@font-face{font-family:MJX-ZERO;src:url(data:application/x-font-woff;charset=utf-8;base64,T1RUTwAJAIAAAwAQQ0ZGIGnFMZkAAARQAAAAlE9TLzJpUWOBAAABAAAAAGBjbWFwAAwAUwAABAQAAAAsaGVhZCFRvpAAAACcAAAANmhoZWEC8AD9AAAA1AAAACRobXR4A+gAAAAABOQAAAAIbWF4cAACUAAAAAD4AAAABm5hbWVNb8+2AAABYAAAAqNwb3N0AAMAAAAABDAAAAAgAAEAAAABAABVWOu4Xw889QADA+gAAAAA3ym+2AAAAADfKb7YAAAAAAPoAAAAAAADAAIAAAAAAAAAAQAAAu79EgAAA+gAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAIAAFAAAAIAAAADA+gB9AAFAAACigK7AAAAjAKKArsAAAHfADEBAgAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAABYWFhYAEAAIAAgAu79EgAAAu4C7gAAAAEAAAAAAXcAAAAgACAAAAAAACIBngABAAAAAAAAAAEAQQABAAAAAAABAAsAAAABAAAAAAACAAcAIQABAAAAAAADABUAxgABAAAAAAAEABMANgABAAAAAAAFAAsApQABAAAAAAAGABIAbwABAAAAAAAHAAEAQQABAAAAAAAIAAEAQQABAAAAAAAJAAEAQQABAAAAAAAKAAEAQQABAAAAAAALAAEAQQABAAAAAAAMAAEAQQABAAAAAAANAAEAQQABAAAAAAAOAAEAQQABAAAAAAAQAAsAAAABAAAAAAARAAcAIQADAAEECQAAAAIAXwADAAEECQABABYACwADAAEECQACAA4AKAADAAEECQADACoA2wADAAEECQAEACYASQADAAEECQAFABYAsAADAAEECQAGACQAgQADAAEECQAHAAIAXwADAAEECQAIAAIAXwADAAEECQAJAAIAXwADAAEECQAKAAIAXwADAAEECQALAAIAXwADAAEECQAMAAIAXwADAAEECQANAAIAXwADAAEECQAOAAIAXwADAAEECQAQABYACwADAAEECQARAA4AKG1qeC1sbS16ZXJvAG0AagB4AC0AbABtAC0AegBlAHIAb1JlZ3VsYXIAUgBlAGcAdQBsAGEAcm1qeC1sbS16ZXJvIFJlZ3VsYXIAbQBqAHgALQBsAG0ALQB6AGUAcgBvACAAUgBlAGcAdQBsAGEAcm1qeC1sbS16ZXJvUmVndWxhcgBtAGoAeAAtAGwAbQAtAHoAZQByAG8AUgBlAGcAdQBsAGEAclZlcnNpb24gMC4xAFYAZQByAHMAaQBvAG4AIAAwAC4AMSA6bWp4LWxtLXplcm8gUmVndWxhcgAgADoAbQBqAHgALQBsAG0ALQB6AGUAcgBvACAAUgBlAGcAdQBsAGEAcgAAAAABAAMAAQAAAAwABAAgAAAABAAEAAEAAAAg//8AAAAg////4QABAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAEAQABAQETbWp4LWxtLXplcm9SZWd1bGFyAAEBASf4GwD4HAL4HQP4HgSLi/mC+nwFHQAAAIYPHQAAAIkRix0AAACUEgAFAQEMHyoxNlZlcnNpb24gMC4xbWp4LWxtLXplcm8gUmVndWxhcm1qeC1sbS16ZXJvUmVndWxhcnNwYWNlAAAAAYsAAgEBAwaLDvp8DgAAAAAD6AAA) format("woff")} /* un espacio que mide justo 1em */
+mjx-break{white-space:normal;line-height:0;clip-path:rect(0 0 0 0);font-family:MJX-ZERO}
+/* El espacio va aquí y no en el HTML, porque MDX borra los elementos que solo tienen un espacio. */
+mjx-break::before{content:" "}
+mjx-break[size="0"]{letter-spacing:-.999em}
+mjx-break[size="1"]{letter-spacing:-.889em}
+mjx-break[size="2"]{letter-spacing:-.833em}
+mjx-break[size="3"]{letter-spacing:-.778em}
+mjx-break[size="4"]{letter-spacing:-.722em}
+mjx-break[size="5"]{letter-spacing:-.667em}
+mjx-assistive-mml{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;user-select:none}
+.trazos{position:absolute}
 .table-container{overflow-x:auto}
 .prosa table{display:block;overflow-x:auto;max-width:100%;border-collapse:collapse}
 .prosa :is(td,th){border:1px solid #b9b3c2;padding:10px 14px;text-align:left}

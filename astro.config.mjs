@@ -4,9 +4,9 @@ import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import remarkDirective from 'remark-directive';
-import rehypeKatex from 'rehype-katex';
 import { remarkIds } from './src/lib/remark-ids.mjs';
 import { remarkAdmoniciones } from './src/lib/remark-admoniciones.mjs';
+import { rehypeMathJax } from './src/lib/rehype-mathjax.mjs';
 
 export default defineConfig({
   site: 'https://nicomelgarejo.com',
@@ -17,7 +17,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath, remarkIds, remarkDirective, remarkAdmoniciones],
-      rehypePlugins: [rehypeKatex],
+      rehypePlugins: [rehypeMathJax],
       smartypants: false,
     }),
   },
