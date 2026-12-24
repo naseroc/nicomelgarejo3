@@ -22,7 +22,7 @@ Los mini ensayos usan `<PAESQuiz ... />`, sin importar nada. En ellos, el signo 
 
 ## Publicación
 
-El sitio se publica en Cloudflare con la configuración de `wrangler.jsonc`. Los pasos están en [PUBLICAR.md](PUBLICAR.md).
+El sitio se publica en Cloudflare Pages cada vez que cambia `main`. Los pasos están en [PUBLICAR.md](PUBLICAR.md).
 
 ## Material reservado
 
