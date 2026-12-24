@@ -18,9 +18,9 @@ export const REDES = [
 ] as const;
 /** Se cargan solo en el dominio real, para no contar visitas de prueba. */
 export const MEDICION = {
-  analytics: 'G-PF3TRE4EWE',
+  visitas: 'G-PF3TRE4EWE',
   // El sitio anterior cargaba estos dos contenedores. Uno parece ser un error de tipeo: falta confirmar cuál.
-  tagManager: ['GTM-MTJ48B8C', 'GTM-MTJ4B88C'],
-  adsense: 'ca-pub-4276701549984939',
+  contenedores: ['GTM-MTJ48B8C', 'GTM-MTJ4B88C'],
+  anuncios: 'ca-pub-4276701549984939',
 };
 export const fechaLarga = (d: Date) => d.toLocaleDateString('es-CL', { timeZone: 'UTC', dateStyle: 'long' });

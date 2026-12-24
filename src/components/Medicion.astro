@@ -7,10 +7,10 @@ import { MEDICION } from '../lib/sitio';
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { dataLayer.push(arguments); };
     gtag('js', new Date());
-    gtag('config', m.analytics);
-    carga('https://www.googletagmanager.com/gtag/js?id=' + m.analytics);
+    gtag('config', m.visitas);
+    carga('https://www.googletagmanager.com/gtag/js?id=' + m.visitas);
     dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-    m.tagManager.forEach((id) => carga('https://www.googletagmanager.com/gtm.js?id=' + id));
-    carga('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + m.adsense, { crossOrigin: 'anonymous' });
+    m.contenedores.forEach((id) => carga('https://www.googletagmanager.com/gtm.js?id=' + id));
+    carga('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + m.anuncios, { crossOrigin: 'anonymous' });
   }
 </script>

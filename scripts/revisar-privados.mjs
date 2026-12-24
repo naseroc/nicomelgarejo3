@@ -23,7 +23,7 @@ const re = terminos.length && new RegExp('(?<![\\p{L}\\p{N}])(' + terminos.map((
 const fuentes = ['docs', 'blog', 'proyectos', 'src'].flatMap((d) => walk(`${R}/${d}`)).filter((f) => !f.includes('/_privado/'));
 const salida = process.argv.includes('--antes') ? [] : walk(`${R}/dist`).filter((f) => /\.(html|xml|js|json|txt)$/.test(f));
 const archivos = [...fuentes, ...salida];
-if (re) for (const f of archivos) if (re.test(norm(f + '\n' + fs.readFileSync(f, 'utf8')))) errores.push(`${path.relative(R, f)}: contiene un término de la lista`);
+if (re) for (const f of archivos) if (re.test(norm(path.relative(R, f) + '\n' + fs.readFileSync(f, 'utf8')))) errores.push(`${path.relative(R, f)}: contiene un término de la lista`);
 if (errores.length) {
   console.error('CONFIDENCIALIDAD, no se publica:\n - ' + errores.join('\n - '));
   process.exit(1);
