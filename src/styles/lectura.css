@@ -1,0 +1,81 @@
+/* Clases del manual, notas y listados */
+.wrap.leccion{display:grid;grid-template-columns:250px minmax(0,1fr) 210px;gap:clamp(28px,3.4vw,56px);align-items:start;max-width:1400px;padding-block:28px 96px}
+.menu,.indice{position:sticky;top:92px;max-height:calc(100vh - 108px);overflow-y:auto;font-size:16px;line-height:1.35}
+.menu summary{cursor:pointer;font-weight:700;padding-block:8px}
+.menu ul,.indice ul{list-style:none;padding:0}
+.menu ul ul{padding-left:14px;border-left:2px solid var(--off);margin-left:4px}
+.menu li li summary{font-weight:500}
+.menu a,.indice a{display:block;padding:7px 8px;border-radius:6px;color:var(--ink);text-decoration:none}
+.menu a:hover,.indice a:hover{background:var(--pale)}
+.menu a:focus-visible,.indice a:focus-visible,.menu summary:focus-visible{outline-offset:-3px}
+.menu a[aria-current]{background:var(--ink);color:#fff;font-weight:700}
+.indice{font-size:15px}.indice b{padding-left:8px}.indice .sub{padding-left:12px}
+.prosa{min-width:0;overflow-wrap:break-word}
+.prosa>*+*{margin-top:1.15em}
+.prosa h1{font-size:clamp(32px,3.6vw,48px);margin-top:.2em}
+.prosa h2{font-size:clamp(26px,2.4vw,33px);margin-top:1.9em;line-height:1.15}
+.prosa h3{font-size:22px;margin-top:1.7em}.prosa h4{font-size:18px;margin:1.5em 0 0}
+.prosa h2+*,.prosa h3+*,.prosa h4+*{margin-top:.7em}
+.prosa p,.prosa li,.prosa blockquote{max-width:70ch}
+.prosa :is(ul,ol){padding-left:1.4em}.prosa li+li{margin-top:.4em}.prosa li>:is(ul,ol,p){margin-top:.4em}
+.prosa hr{border:0;border-top:2px solid var(--off);margin-block:2.4em}
+.prosa blockquote{margin-inline:0;padding-left:20px;border-left:5px solid var(--ink)}
+.prosa pre{overflow-x:auto;padding:16px 20px;border-radius:8px;font-size:15px}
+.prosa :not(pre)>code{background:var(--pale);padding:.1em .35em;border-radius:4px;font-size:.92em}
+.prosa img{height:auto}
+.prosa iframe{max-width:100%;border:0}
+.ruta,.autor{color:var(--mid);font-size:16px}.autor{margin-top:.6em!important}
+.wrap.nota{max-width:calc(780px + 2*var(--gut))}
+.aviso{color:var(--mid);font-size:16px}
+
+/* Cajas que usan las clases */
+.definition-box,.info-box,.text-box,.question-box,.paes-question-box,.admonicion{background:var(--pale);border-radius:10px;padding:20px 24px;margin-block:1.5em}
+.definition-box>strong:first-child,.question-title,.question-number,.admonicion-titulo{display:block;font-weight:800;margin-bottom:.4em}
+.paes-question-box{background:#fff;border:2px solid var(--ink)}
+.admonicion>*+*{margin-top:.7em}
+.video-container{position:relative;aspect-ratio:16/9;background:var(--ink);border-radius:10px;overflow:hidden;margin-block:1.5em}
+.video-container iframe{position:absolute;inset:0;width:100%;height:100%}
+.katex{font-size:1.12em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding-block:4px;margin-block:1.2em}
+.katex-display>.katex{font-size:1.15em}
+.table-container{overflow-x:auto}
+.prosa table{display:block;overflow-x:auto;max-width:100%;border-collapse:collapse}
+.prosa :is(td,th){border:1px solid #b9b3c2;padding:10px 14px;text-align:left}
+.prosa th{background:var(--ink);color:#fff}
+
+/* Mini ensayo */
+.ensayo{display:block;margin-top:2em}
+.ensayo>p{margin-top:.7em}
+.pregunta{border:0;border-top:4px solid var(--ink);margin:44px 0 0;padding:0}
+.pregunta legend{font-weight:800;font-size:19px;padding:10px 16px 0 0}
+.enunciado{font-size:18px;margin-block:6px 18px;max-width:70ch}
+.pregunta>img{margin-block:0 18px;max-height:360px;width:auto}
+.op{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:12px;align-items:center;min-height:50px;padding:9px 14px;border-radius:8px;cursor:pointer;border:2px solid transparent}
+.op>span:nth-child(3){overflow-x:auto;overflow-y:hidden;padding-block:2px}
+.op input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+.letra{font-weight:700}
+.op:hover{background:var(--pale)}
+.op:has(:checked){border-color:var(--ink);font-weight:500}
+.hecho .op{cursor:default}.hecho .op:hover{background:none}
+.hecho .op.bien{background:var(--purple);color:#fff;border-color:var(--purple)}
+.hecho .op.mal{border:2px dashed var(--ink)}
+.marca{font-size:15px;font-weight:700}
+.fb{margin:12px 0 0 14px}.fb p+p{margin-top:6px}.res{font-weight:800}
+.puntaje{font-size:clamp(26px,3vw,38px);font-weight:800;margin-block:40px 20px}.puntaje:empty{margin:20px 0 0}
+
+.sigue{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin-top:64px!important;border-top:4px solid var(--ink);padding-top:20px}
+.sigue a{font-weight:700;font-size:19px;line-height:1.25;max-width:20em}.sigue small{display:block;font-weight:500;font-size:15px;color:var(--mid)}
+.sigue .der{margin-left:auto;text-align:right}
+.etiquetas,.mas{display:flex;flex-wrap:wrap;gap:8px 20px;max-width:none!important}.mas{margin-top:36px!important;font-weight:700}
+.pagina>.etiquetas{margin-top:28px}
+.notas{list-style:none;padding:0;margin-top:36px}
+.notas li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 28px;padding-block:24px;border-top:2px solid var(--off)}
+.notas#res li{grid-template-columns:minmax(0,1fr)}
+.notas h2{font-size:clamp(20px,2vw,25px);line-height:1.2;letter-spacing:-.01em}
+.notas h2 a{color:var(--ink);text-decoration:none}.notas h2 a:hover{color:var(--purple);text-decoration:underline}
+.notas time{color:var(--mid);font-size:16px;padding-top:3px}.notas p{margin-top:8px}
+#q{font:500 clamp(20px,2.4vw,28px)/1.2 var(--letra);width:100%;max-width:760px;margin-top:22px;padding:14px 18px;border:3px solid var(--ink);border-radius:10px;color:inherit;background:#fff}
+#estado{margin-top:16px;color:var(--mid);min-height:1.55em}
+mark{background:var(--lilac);color:inherit}
+@media(max-width:1180px){.wrap.leccion{grid-template-columns:240px minmax(0,1fr)}.indice{display:none}}
+@media(max-width:900px){.wrap.leccion{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:8px}.menu{position:static;max-height:none;border-bottom:2px solid var(--off)}.notas li{grid-template-columns:minmax(0,1fr)}}

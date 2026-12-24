@@ -1,0 +1,9 @@
+---
+import '../../styles/lectura.css';
+import Base from '../../layouts/Base.astro';
+import ListaNotas from '../../components/ListaNotas.astro';
+import { posts } from '../../lib/blog';
+---
+<Base title="Notas" description="Notas de Nico Melgarejo sobre educación, matemática, inteligencia artificial y diseño de experiencias de aprendizaje.">
+  <div class="wrap pagina"><h1>Notas</h1><p class="lead">Compartir hace bien.</p><ListaNotas posts={posts} /><p class="mas"><a href="/blog/tags">Ver por etiqueta</a><a href="/blog/archive">Archivo</a><a href="/blog/rss.xml">Seguir por RSS</a></p></div>
+</Base>

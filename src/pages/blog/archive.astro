@@ -1,0 +1,7 @@
+---
+import '../../styles/lectura.css';
+import Base from '../../layouts/Base.astro';
+import ListaNotas from '../../components/ListaNotas.astro';
+import { posts } from '../../lib/blog';
+---
+<Base title="Archivo de notas"><div class="wrap pagina"><h1>Archivo</h1><ListaNotas posts={posts} /></div></Base>

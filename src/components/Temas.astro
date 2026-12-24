@@ -1,0 +1,56 @@
+---
+import Caracol from './Caracol.astro';
+import { TEMAS } from '../lib/temas';
+import { ENLACES } from '../lib/sitio';
+
+// El dibujo de cada tema está en src/scripts/linea.js, en el mismo orden que src/lib/temas.ts.
+const textos: Record<(typeof TEMAS)[number]['id'], { p: string[]; codigo?: string; l?: [string, string] }> = {
+  matematica: {
+    p: ['En la cima, la pendiente es cero. Ahí la curva deja de subir y todavía no empieza a bajar.', 'Es el vértice de la parábola, y se puede ver antes de calcularlo.'],
+    l: ['Función cuadrática en el manual', '/docs/funcion_cuadratica'],
+  },
+  fisica: {
+    p: ['La línea es el ángulo de un péndulo con roce. Cuando el vaivén baja a la mitad, queda solo un cuarto de la energía.', 'En 2008 partimos por aquí: escribimos un libro gratuito de Física para la PSU.'],
+    l: ['La historia del libro', '/docs/por_que'],
+  },
+  paes: {
+    p: ['¿Cuánto es 1 − (−2)(−3 − 4)? Cada alternativa incorrecta nace de un error real, y ese error dice qué conviene repasar.', 'La correcta es B) −13. A) −21: restó antes de multiplicar. C) 15: perdió un signo. D) 21: le pasaron ambas cosas.'],
+    l: ['Mini ensayo de expresiones algebraicas', '/docs/mini-ensayo-expresiones-algebraicas-paes'],
+  },
+  ia: {
+    p: ['Un modelo aprende bajando por su error, paso a paso. A veces se queda en un valle que no es el más profundo.', 'Me interesa mostrar cómo funciona la IA y en qué momentos ayuda de verdad a estudiar.'],
+    l: ['Entrenador PAES con IA', ENLACES.entrenador],
+  },
+  'diseno-instruccional': {
+    p: ['Diseñar un curso es construir peldaños que alguien pueda subir. Con ADDIE, cada etapa sostiene a la siguiente y al final se vuelve a empezar.', 'Lo usamos en TIClass desde 2016, con ajustes para producir a ritmo real.'],
+    l: ['Cómo lo hicimos en TIClass', '/blog/2025/05/22/diseno-instruccional'],
+  },
+  lux: {
+    p: ['LUX (Learning and User Experience Design) mira el aprendizaje como un recorrido con subidas y bajadas.', 'En el punto más bajo es fácil abandonar. Ahí conviene poner el mejor diseño.'],
+  },
+  latex: {
+    p: ['En LaTeX, un dibujo también se escribe. Los dos puntos morados tiran de la curva. Si cambias un número, cambia la forma.'],
+    codigo: '\\draw (0,1) .. controls (2,4.5) and (5,0) .. (8,2.5);',
+  },
+};
+---
+<section id="temas">
+  <div class="wrap">
+    <div class="top"><h2><span>Una misma línea,</span>siete formas de mirar</h2><p class="lead">Elige un tema y lleva el caracol por el camino. En cada dibujo, el morado marca lo que vale la pena mirar.</p></div>
+    <div class="chips" id="tabs" role="group" aria-label="Temas">{TEMAS.map((t, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{t.nombre}</button>)}</div>
+  </div>
+  <svg id="path" aria-hidden="true"><g id="deco"></g><path id="ln" fill="none" stroke="#1c1c1c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><g id="over"></g><g id="sn"><g transform="scale(1.05) translate(-533 -187.5)"><Caracol /></g></g></svg>
+  <div class="under"><div class="wrap">
+    <div><div class="read"><span id="rk"></span><b id="rv"></b></div><input id="walk" type="range" min="0" max="1000" value="180" autocomplete="off" aria-label="Mover el caracol por la línea" /></div>
+    <div id="tx" aria-live="polite">
+      {TEMAS.map((t, i) => (
+        <div hidden={i > 0}>
+          {textos[t.id].p.map((p) => <p>{p}</p>)}
+          {textos[t.id].codigo && <code>{textos[t.id].codigo}</code>}
+          {textos[t.id].l && <p><a href={textos[t.id].l![1]}>{textos[t.id].l![0]}</a></p>}
+        </div>
+      ))}
+    </div>
+  </div></div>
+</section>
+<script>import '../scripts/linea.js';</script>

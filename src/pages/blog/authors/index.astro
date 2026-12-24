@@ -1,0 +1,6 @@
+---
+import '../../../styles/lectura.css';
+import Base from '../../../layouts/Base.astro';
+import { autores } from '../../../lib/blog';
+---
+<Base title="Autores"><div class="wrap pagina"><h1>Autores</h1><p class="etiquetas">{Object.entries(autores).map(([k, a]) => <a href={`/blog/authors/${k}`}>{a.name}</a>)}</p></div></Base>

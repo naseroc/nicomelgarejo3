@@ -1,0 +1,10 @@
+---
+import type { Nodo } from '../lib/arbol';
+interface Props { nodo: Nodo[]; actual: string }
+const { nodo, actual } = Astro.props;
+---
+<ul>
+  {nodo.map((n) => n.hijos
+    ? <li><details open={n.abierto}><summary>{n.label}</summary><Astro.self nodo={n.hijos} actual={actual} /></details></li>
+    : <li><a href={'/docs/' + encodeURI(n.id!)} aria-current={n.id === actual ? 'page' : undefined}>{n.label}</a></li>)}
+</ul>

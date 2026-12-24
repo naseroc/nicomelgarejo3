@@ -1,0 +1,68 @@
+---
+// Los proyectos como plantas del jardín. El filtro apaga por contraste lo que no calza (atributo preatentivo).
+import Caracol from './Caracol.astro';
+import { proyectos } from '../lib/proyectos';
+import { TEMAS } from '../lib/temas';
+import type { ImageMetadata } from 'astro';
+
+const dibujos = import.meta.glob<{ default: ImageMetadata }>('../assets/ilustraciones/*.webp', { eager: true });
+const dibujo = (n: string) => dibujos[`../assets/ilustraciones/${n}.webp`]?.default;
+const ALT: Record<string, string> = {
+  planta: 'Una planta en su macetero',
+  flores: 'Flores moradas entre el pasto',
+  abeja: 'Una abeja sobre la línea del suelo',
+  hongos: 'Dos hongos morados',
+  gato: 'Gordito, el gato, trabajando en su computador',
+};
+const usados = TEMAS.filter((t) => proyectos.some((p) => p.data.temas.includes(t.id)));
+const { nivel = 'h3' } = Astro.props;
+const Titulo = nivel;
+---
+<jardin-proyectos>
+  <div class="chips" role="group" aria-label="Filtrar proyectos por tema" hidden>
+    <button type="button" aria-pressed="true" data-tema="">Todos</button>
+    {usados.map((t) => <button type="button" aria-pressed="false" data-tema={t.id}>{t.nombre}</button>)}
+  </div>
+  <div class="beds">
+    {proyectos.map((p) => {
+      const f = p.data.figura, img = dibujo(f), propia = !!p.body?.trim();
+      const e = propia ? { url: `/proyectos/${p.id}`, texto: 'Leer la historia' } : p.data.enlace;
+      return (
+        <article class="bed" data-temas={p.data.temas.join(' ')}>
+          <figure>
+            {img ? <img class={f} src={img.src} width={img.width} height={img.height} alt={ALT[f] ?? ''} loading="lazy" />
+              : <svg role="img" aria-label="El caracol de la marca" viewBox="486 134 98 55"><Caracol /></svg>}
+          </figure>
+          <div>
+            <small>{p.data.anio}</small><Titulo>{p.data.title}</Titulo><p>{p.data.resumen}</p>
+            {e && <a class="go" href={e.url}>{e.texto}<span class="sr">: {p.data.title}</span></a>}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+  <p class="why" role="status"></p>
+</jardin-proyectos>
+<script>
+  customElements.define('jardin-proyectos', class extends HTMLElement {
+    connectedCallback() {
+      const grupo = this.querySelector<HTMLElement>('.chips')!, camas = [...this.querySelectorAll<HTMLElement>('.bed')], por = this.querySelector('.why')!;
+      const botones = [...grupo.querySelectorAll('button')];
+      const filtra = (t: string) => {
+        botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tema === t)));
+        const si = camas.filter((c) => {
+          const va = !t || c.dataset.temas!.split(' ').includes(t);
+          c.classList.toggle('off', !va);
+          return va;
+        });
+        const n = si.length, nombre = botones.find((b) => b.dataset.tema === t)!.textContent;
+        por.textContent = !t
+          ? 'Elige un tema. Los proyectos que calzan se mantienen nítidos y el resto se apaga.'
+          : `${n} de ${camas.length} proyectos ${n === 1 ? 'trata' : 'tratan'} de ${nombre}: ${si.map((c) => c.querySelector('h2,h3')!.textContent).join(', ')}.`;
+      };
+      grupo.hidden = false;
+      botones.forEach((b) => (b.onclick = () => filtra(b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.tema!)));
+      filtra('');
+    }
+  });
+</script>

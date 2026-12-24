@@ -1,0 +1,16 @@
+---
+import jardin from '../assets/ilustraciones/jardin.webp';
+import { ENLACES, REDES } from '../lib/sitio';
+---
+<footer class="pie">
+  <img class="g" src={jardin.src} width={jardin.width} height={jardin.height} loading="lazy" alt="Jardín ilustrado con flores, una abeja y un caracol que lleva un letrero de nicomelgarejo.com" />
+  <div>
+    <div class="wrap">
+      <nav aria-label="Pie de página">
+        <a href="/docs/intro">Manual PAES</a><a href={ENLACES.cursos}>Cursos online PAES</a><a href={ENLACES.entrenador}>Entrenador PAES con IA</a><a href={ENLACES.whatsapp}>Comunidad de estudio en WhatsApp</a>
+      </nav>
+      <nav aria-label="Redes">{REDES.map(([t, h]) => <a href={h}>{t}</a>)}<a href="/blog/rss.xml">RSS</a></nav>
+    </div>
+    <div class="wrap"><span>© {new Date().getFullYear()} Nicolás Melgarejo</span><span>Ilustraciones y marca de Seba Alfaro</span></div>
+  </div>
+</footer>

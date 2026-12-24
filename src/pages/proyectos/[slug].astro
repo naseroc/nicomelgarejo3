@@ -1,0 +1,22 @@
+---
+import '../../styles/lectura.css';
+import Base from '../../layouts/Base.astro';
+import 'katex/dist/katex.min.css';
+import { render } from 'astro:content';
+import { proyectos } from '../../lib/proyectos';
+import { nombreTema } from '../../lib/temas';
+// Solo tienen página propia los proyectos con texto. El resto enlaza directo.
+export const getStaticPaths = () => proyectos.filter((p) => p.body?.trim()).map((p) => ({ params: { slug: p.id }, props: { p } }));
+const { p } = Astro.props;
+const { Content } = await render(p);
+---
+<Base title={p.data.title} description={p.data.resumen}>
+  <article class="wrap pagina prosa nota" data-pagefind-body>
+    <p class="ruta">{p.data.anio}, {p.data.temas.map(nombreTema).join(", ")}</p>
+    <h1>{p.data.title}</h1>
+    <p class="lead">{p.data.resumen}</p>
+    <Content />
+    {p.data.visibilidad === "anonimizado" && <p class="aviso">Datos y pantallas recreados. No corresponden a la institución.</p>}
+    <p class="mas">{p.data.enlace && <a href={p.data.enlace.url}>{p.data.enlace.texto}</a>}<a href="/proyectos">Ver todos los proyectos</a></p>
+  </article>
+</Base>

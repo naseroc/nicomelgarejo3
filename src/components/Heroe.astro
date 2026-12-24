@@ -1,0 +1,22 @@
+---
+import Caracol from './Caracol.astro';
+---
+<template id="trazos-caracol"><Caracol /></template>
+<div class="hero">
+  <div class="wrap">
+    <div class="say">
+      <h1><span>Enseño matemática<br />y física.</span>Diseño experiencias para aprenderlas.</h1>
+      <p class="lead">Soy Nico Melgarejo. Trabajo donde se cruzan la educación, la inteligencia artificial y el diseño. Aquí muestro lo que hago y cómo lo pienso.</p>
+      <div class="btns"><a class="btn" href="#proyectos">Ver proyectos</a><a class="btn two" href="#paes">Preparar la PAES</a></div>
+    </div>
+    <div class="stage"><canvas id="gl" role="img" aria-label="Caracol dibujado a tinta. Gíralo con las flechas izquierda y derecha."></canvas></div>
+  </div>
+  <div class="soil">
+    <svg class="tuft" viewBox="0 0 60 44" aria-hidden="true"><path d="M2 46 9 18 15 38 27 2 33 46" fill="#fff" stroke="#1c1c1c" stroke-width="5" stroke-linejoin="round"></path></svg>
+    <div class="wrap">
+      <p>En cada vuelta, el caparazón crece al doble. Esa regla dibuja una espiral logarítmica. Gíralo o mueve el control para verlo en 3D.</p>
+      <div class="dim"><label for="dim">2D</label><input id="dim" type="range" min="0" max="100" value="0" autocomplete="off" aria-label="Pasar el caracol de 2D a 3D" /><span>3D</span></div>
+    </div>
+  </div>
+</div>
+<script>import '../scripts/caracol3d.js';</script>

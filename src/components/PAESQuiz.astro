@@ -1,0 +1,78 @@
+---
+// Mini ensayo: HTML con las fórmulas ya dibujadas y muy poco JavaScript. Mismos datos de siempre en cada .mdx.
+import { mates } from '../lib/mates';
+
+interface Pregunta { question: string; options: string[]; correctIndex: number; explanation?: string; imageUrl?: string; imageAlt?: string }
+interface Props { title: string; description?: string; theme: string; duration: number; questions: Pregunta[] }
+const { title, description, theme, duration, questions } = Astro.props;
+const letra = (i: number) => String.fromCharCode(65 + i);
+questions.forEach((q, i) => {
+  if (!q.options[q.correctIndex]) throw new Error(`${title}: la clave de la pregunta ${i + 1} no corresponde a ninguna alternativa.`);
+});
+// "Clave: A" o "El clavijero indica..." solo repiten la clave.
+const explica = (q: Pregunta) => (q.explanation && !/^(clave:|(el )?clavijero)/i.test(q.explanation) ? q.explanation : '');
+---
+<mini-ensayo class="ensayo">
+  <h2>{title}</h2>
+  <p>{description}</p>
+  <p><b>{theme}</b>, {questions.length} preguntas, {duration} minutos</p>
+  <form novalidate>
+    {questions.map((q, i) => (
+      <fieldset class="pregunta" data-clave={q.correctIndex}>
+        <legend>Pregunta {i + 1}</legend>
+        <div class="enunciado" set:html={mates(q.question)} />
+        {q.imageUrl && <img src={q.imageUrl} alt={q.imageAlt || `Figura de la pregunta ${i + 1}`} loading="lazy" />}
+        {q.options.map((o, j) => (
+          <label class="op"><input type="radio" name={`p${i}`} value={j} /><span class="letra">{letra(j)}</span><span set:html={mates(o)} /><span class="marca"></span></label>
+        ))}
+        <div class="fb" hidden><p class="res"></p>{explica(q) && <p set:html={mates(explica(q))} />}</div>
+      </fieldset>
+    ))}
+    <p class="puntaje" role="status" tabindex="-1"></p>
+    <button class="btn enviar" type="submit">Revisar mis respuestas</button>
+    <button class="btn two" type="reset" hidden>Volver a intentarlo</button>
+  </form>
+</mini-ensayo>
+<script>
+  customElements.define('mini-ensayo', class extends HTMLElement {
+    connectedCallback() {
+      const f = this.querySelector('form')!, puntaje = this.querySelector<HTMLElement>('.puntaje')!;
+      const [enviar, otra] = [f.querySelector<HTMLElement>('.enviar')!, f.querySelector<HTMLElement>('[type=reset]')!];
+      const preguntas = [...f.querySelectorAll('fieldset')];
+      const estado = (hecho: boolean) => {
+        enviar.hidden = hecho;
+        otra.hidden = !hecho;
+        f.classList.toggle('hecho', hecho);
+        f.querySelectorAll('input').forEach((i) => (i.disabled = hecho));
+      };
+      f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let bien = 0, omitidas = 0;
+        for (const p of preguntas) {
+          const ops = [...p.querySelectorAll<HTMLElement>('.op')], clave = Number(p.dataset.clave);
+          const elegida = ops.findIndex((o) => o.querySelector('input')!.checked), ok = elegida === clave;
+          bien += +ok;
+          omitidas += +(elegida < 0);
+          ops[clave].classList.add('bien');
+          ops[clave].querySelector('.marca')!.textContent = 'Correcta';
+          if (elegida >= 0 && !ok) {
+            ops[elegida].classList.add('mal');
+            ops[elegida].querySelector('.marca')!.textContent = 'Tu respuesta';
+          }
+          p.querySelector('.res')!.textContent = ok ? 'Correcto.' : elegida < 0 ? 'Quedó sin responder.' : 'Revisa esta pregunta.';
+          p.querySelector<HTMLElement>('.fb')!.hidden = false;
+        }
+        estado(true);
+        puntaje.textContent = `${bien} de ${preguntas.length} correctas${omitidas ? `, ${omitidas} sin responder` : ''}.`;
+        puntaje.focus();
+      });
+      f.addEventListener('reset', () => {
+        f.querySelectorAll('.op').forEach((o) => { o.classList.remove('bien', 'mal'); o.querySelector('.marca')!.textContent = ''; });
+        f.querySelectorAll<HTMLElement>('.fb').forEach((x) => (x.hidden = true));
+        puntaje.textContent = '';
+        estado(false);
+        this.scrollIntoView();
+      });
+    }
+  });
+</script>

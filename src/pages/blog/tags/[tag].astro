@@ -1,0 +1,9 @@
+---
+import '../../../styles/lectura.css';
+import Base from '../../../layouts/Base.astro';
+import ListaNotas from '../../../components/ListaNotas.astro';
+import { tags } from '../../../lib/blog';
+export const getStaticPaths = () => tags.map((t) => ({ params: { tag: t.slug }, props: { t } }));
+const { t } = Astro.props;
+---
+<Base title={t.label} description={t.description}><div class="wrap pagina"><h1>{t.label}</h1>{t.description && <p class="lead">{t.description}</p>}<ListaNotas posts={t.posts} /></div></Base>

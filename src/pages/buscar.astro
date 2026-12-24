@@ -1,0 +1,42 @@
+---
+import '../styles/lectura.css';
+import Base from '../layouts/Base.astro';
+---
+<Base title="Buscar" indexar={false}>
+  <div class="wrap pagina">
+    <h1><label for="q">Buscar</label></h1>
+    <input id="q" type="search" autocomplete="off" placeholder="Pitágoras, porcentajes, ADDIE" />
+    <p id="estado" role="status"></p>
+    <ul class="notas" id="res"></ul>
+    <noscript><p>El buscador necesita JavaScript. También puedes recorrer el <a href="/docs/intro">manual</a>.</p></noscript>
+  </div>
+</Base>
+<script is:inline type="module">
+  const q = document.querySelector('#q'), res = document.querySelector('#res'), estado = document.querySelector('#estado');
+  let pf, turno = 0;
+  async function busca() {
+    const texto = q.value.trim(), mio = ++turno;
+    history.replaceState(null, '', texto ? '?q=' + encodeURIComponent(texto) : location.pathname);
+    if (!texto) { res.replaceChildren(); estado.textContent = ''; return; }
+    try {
+      pf ??= await import('/pagefind/pagefind.js');
+      const r = await pf.debouncedSearch(texto, {}, 180);
+      if (!r || mio !== turno) return;
+      const datos = await Promise.all(r.results.slice(0, 12).map((x) => x.data()));
+      if (mio !== turno) return;
+      estado.textContent = r.results.length ? `${r.results.length} ${r.results.length === 1 ? 'resultado' : 'resultados'}` : `No encontré "${texto}". Prueba con otra palabra.`;
+      res.replaceChildren(...datos.map((d) => {
+        const li = document.createElement('li'), a = document.createElement('a'), h = document.createElement('h2'), p = document.createElement('p'), div = document.createElement('div');
+        a.href = d.url.replace(/(.)\/$/, '$1');
+        a.textContent = d.meta.title;
+        p.innerHTML = d.excerpt;
+        h.append(a); div.append(h, p); li.append(div);
+        return li;
+      }));
+    } catch { estado.textContent = 'El buscador no cargó. Recarga la página para intentarlo de nuevo.'; }
+  }
+  q.value = new URLSearchParams(location.search).get('q') ?? '';
+  q.addEventListener('input', busca);
+  busca();
+  q.focus();
+</script>

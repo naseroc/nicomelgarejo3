@@ -1,0 +1,17 @@
+---
+import Logo from './Logo.astro';
+const aqui = Astro.url.pathname;
+const menu = [
+  ['Proyectos', '/proyectos'],
+  ['Notas', '/blog'],
+  ['PAES', '/docs/intro', '/docs'],
+  ['Sobre mí', '/#nico', '-'],
+  ['Buscar', '/buscar'],
+];
+---
+<header class="cabecera"><div class="wrap">
+  <a href="/" aria-label="nicomelgarejo.com, inicio"><Logo /></a>
+  <nav aria-label="Principal">
+    {menu.map(([t, h, zona = h]) => <a href={h} aria-current={aqui.startsWith(zona) ? 'page' : undefined}>{t}</a>)}
+  </nav>
+</div></header>

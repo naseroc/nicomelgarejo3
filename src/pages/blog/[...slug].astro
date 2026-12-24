@@ -1,0 +1,29 @@
+---
+import 'katex/dist/katex.min.css';
+import '../../styles/lectura.css';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { posts, autores, nombreTag } from '../../lib/blog';
+import { slugTag } from '../../lib/rutas';
+import { fechaLarga } from '../../lib/sitio';
+import { minutos, resumen } from '../../lib/texto';
+
+export const getStaticPaths = () => posts.map((p, i) => ({ params: { slug: p.id }, props: { p, sigue: posts[i - 1], antes: posts[i + 1] } }));
+const { p, sigue, antes } = Astro.props;
+const { Content } = await render(p);
+const desc = p.data.description ?? resumen(p.body);
+const datos = { '@type': 'BlogPosting', headline: p.data.title, description: desc, datePublished: p.data.fecha.toISOString(), image: p.data.image, author: p.data.authors.map((a) => ({ '@type': 'Person', name: autores[a].name, url: Astro.site })) };
+---
+<Base title={p.data.title} description={desc} image={p.data.image} tipo="article" fecha={p.data.fecha} datos={datos}>
+  <article class="wrap pagina prosa nota" data-pagefind-body>
+    <p class="ruta"><time datetime={p.data.fecha.toISOString().slice(0, 10)}>{fechaLarga(p.data.fecha)}</time>, {minutos(p.body)} min de lectura</p>
+    <h1>{p.data.title}</h1>
+    <p class="autor">Por {p.data.authors.map((a, i) => <>{i > 0 && ', '}<a href={`/blog/authors/${a}`}>{autores[a].name}</a></>)}</p>
+    <Content />
+    <p class="etiquetas">{p.data.tags.map((t) => <a href={`/blog/tags/${slugTag(t)}`}>{nombreTag(t)}</a>)}</p>
+    <nav class="sigue" aria-label="Más notas" data-pagefind-ignore>
+      {antes && <a href={`/blog/${antes.id}`}><small>Nota anterior</small>{antes.data.title}</a>}
+      {sigue && <a class="der" href={`/blog/${sigue.id}`}><small>Nota siguiente</small>{sigue.data.title}</a>}
+    </nav>
+  </article>
+</Base>

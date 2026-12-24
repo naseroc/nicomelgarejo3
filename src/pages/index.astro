@@ -1,0 +1,66 @@
+---
+import '../styles/portada.css';
+import Base from '../layouts/Base.astro';
+import Heroe from '../components/Heroe.astro';
+import Temas from '../components/Temas.astro';
+import Jardin from '../components/Jardin.astro';
+import nico from '../assets/ilustraciones/nico.webp';
+import { getCollection } from 'astro:content';
+import { posts, nombreTag } from '../lib/blog';
+import { proyectos } from '../lib/proyectos';
+import { ENLACES, REDES, SITIO, fechaLarga } from '../lib/sitio';
+
+const paginas = (await getCollection('lecciones')).filter((l) => /^docs\/PAES M1\/0[1-9]/.test(l.filePath!));
+const ejes = [...Map.groupBy(paginas, (l) => l.filePath!.split('/')[2].replace(/^\d+\s+/, ''))].sort((a, b) => b[1].length - a[1].length);
+const ensayos = paginas.filter((l) => /mini-ensayo/.test(l.id)).length;
+const guias = paginas.filter((l) => /(^|\/)guia-/.test(l.id)).length;
+const reserva = [
+  ['Quién lo encargó', 62, 'El problema de aprendizaje, en general'],
+  ['Cifras internas', 38, 'No se publican'],
+  ['Pantallas y datos reales', 84, 'Una recreación con datos inventados'],
+  ['Cómo está hecho', 70, 'El principio de diseño y lo que aprendí'],
+] as const;
+const datos = { '@type': 'Person', name: 'Nicolás Melgarejo', url: Astro.site, sameAs: REDES.map((r) => r[1]), description: SITIO.descripcion };
+---
+<Base datos={datos}>
+  <div class="portada">
+    <Heroe />
+    <Temas />
+
+    <section id="proyectos"><div class="wrap">
+      <div class="top"><h2><span>Proyectos</span>que han ido creciendo</h2><p class="lead">Desde un libro impreso en {proyectos[0].data.anio} hasta asistentes con inteligencia artificial.</p></div>
+      <Jardin />
+    </div></section>
+
+    <section class="secret" id="reserva"><div class="wrap">
+      <div class="top"><h2><span>Lo que no puedo mostrar,</span>lo cuento así</h2><p class="lead">Parte de mi trabajo es reservado. Comparto principios y aprendizajes, y dejo fuera lo que no me corresponde publicar.</p></div>
+      <div class="rows">{reserva.map(([a, w, b]) => <div class="row"><b>{a}</b><span class="bar" style={`width:${w}%`} role="img" aria-label="Reservado"></span><p>{b}</p></div>)}</div>
+    </div></section>
+
+    <section id="notas"><div class="wrap">
+      <div class="top"><h2><span>Notas</span>de lo que voy pensando</h2><p class="lead">Compartir hace bien.</p></div>
+      <ul class="notes">
+        {posts.slice(0, 5).map((p) => <li><time datetime={p.data.fecha.toISOString().slice(0, 10)}>{fechaLarga(p.data.fecha)}</time><a href={`/blog/${p.id}`}>{p.data.title}</a><span>{nombreTag(p.data.tags[0])}</span></li>)}
+      </ul>
+    </div></section>
+
+    <section class="paes" id="paes"><div class="wrap">
+      <div>
+        <h2><span>Manual PAES</span>de Matemática M1</h2>
+        <p>{paginas.length - ensayos - guias} clases, {guias} guías y {ensayos} mini ensayos gratuitos. Entra por el tema que necesites y avanza a tu ritmo. Aún no incluye Probabilidad y estadística.</p>
+        <p class="btns"><a class="btn" href="/docs/intro">Abrir el manual</a><a class="btn claro" href={ENLACES.cursos}>Cursos online PAES</a></p>
+      </div>
+      <div class="axes">{ejes.map(([eje, ls]) => <div><span>{eje}: {ls.length}</span><i aria-hidden="true">{ls.map(() => <u></u>)}</i></div>)}</div>
+    </div></section>
+
+    <section class="me" id="nico"><div class="wrap">
+      <img src={nico.src} width={nico.width} height={nico.height} loading="lazy" alt="Ilustración de Nico con los brazos abiertos y una polera negra con un caracol" />
+      <div>
+        <h2><span>Hola,</span>soy Nico</h2>
+        <p>Me formé como profesor de Matemática y Física. En 2015 programé la primera versión de TIClass, una plataforma para diseñar y dictar cursos en línea.</p>
+        <p>Hoy me interesa cómo se diseña una experiencia para que alguien aprenda con calma, y qué puede aportar la inteligencia artificial sin quitarle el trabajo de pensar.</p>
+        <ul><li><a href={ENLACES.video}>Ver mi video de presentación</a></li>{REDES.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+      </div>
+    </div></section>
+  </div>
+</Base>

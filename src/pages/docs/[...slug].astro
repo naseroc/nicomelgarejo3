@@ -1,0 +1,45 @@
+---
+import 'katex/dist/katex.min.css';
+import '../../styles/lectura.css';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Menu from '../../components/Menu.astro';
+import PAESQuiz from '../../components/PAESQuiz.astro';
+import { arbol, camino, enOrden } from '../../lib/arbol';
+import { resumen } from '../../lib/texto';
+
+export async function getStaticPaths() {
+  const ls = await getCollection('lecciones');
+  return ls.map((l) => ({ params: { slug: l.id }, props: { l, ls } }));
+}
+const { l, ls } = Astro.props;
+const { Content, headings } = await render(l);
+const menu = arbol(ls, l.id);
+const todas = enOrden(menu), i = todas.findIndex((n) => n.id === l.id);
+const ruta = camino(menu, l.id)!;
+const indice = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const enlace = (id: string) => '/docs/' + encodeURI(id);
+const datos = {
+  '@type': 'BreadcrumbList',
+  itemListElement: ruta.map((n, k) => ({ '@type': 'ListItem', position: k + 1, name: n.label, ...(n.id && { item: new URL(enlace(n.id), Astro.site) }) })),
+};
+---
+<Base title={l.data.title} description={l.data.description ?? resumen(l.body)} keywords={l.data.keywords} tipo="article" datos={datos}>
+  <div class="wrap leccion">
+    <details class="menu" data-pagefind-ignore open><summary>Temas del manual</summary><nav aria-label="Temas del manual"><Menu nodo={menu} actual={l.id} /></nav></details>
+    <article class="prosa" data-pagefind-body>
+      {ruta.length > 1 && <p class="ruta" data-pagefind-ignore>{ruta.slice(0, -1).map((n) => n.label).join(' / ')}</p>}
+      {!headings.some((h) => h.depth === 1) && <h1>{l.data.title}</h1>}
+      <Content components={{ PAESQuiz }} />
+      <nav class="sigue" aria-label="Más del manual" data-pagefind-ignore>
+        {todas[i - 1] && <a href={enlace(todas[i - 1].id!)}><small>Anterior</small>{todas[i - 1].label}</a>}
+        {todas[i + 1] && <a class="der" href={enlace(todas[i + 1].id!)}><small>Siguiente</small>{todas[i + 1].label}</a>}
+      </nav>
+    </article>
+    {indice.length > 1 && <nav class="indice" aria-label="En esta página" data-pagefind-ignore><b>En esta página</b><ul>{indice.map((h) => <li class={h.depth === 3 ? 'sub' : undefined}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}
+  </div>
+</Base>
+<script is:inline>
+  // En pantallas angostas el menú parte cerrado, para llegar directo a la clase.
+  if (matchMedia('(max-width:900px)').matches) document.querySelector('.menu').open = false;
+</script>

@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { fechaLarga } from '../lib/sitio';
+import { resumen } from '../lib/texto';
+interface Props { posts: CollectionEntry<'blog'>[] }
+---
+<ul class="notas">
+  {Astro.props.posts.map((p) => (
+    <li>
+      <time datetime={p.data.fecha.toISOString().slice(0, 10)}>{fechaLarga(p.data.fecha)}</time>
+      <div><h2><a href={`/blog/${p.id}`}>{p.data.title}</a></h2><p>{p.data.description ?? resumen(p.body)}</p></div>
+    </li>
+  ))}
+</ul>

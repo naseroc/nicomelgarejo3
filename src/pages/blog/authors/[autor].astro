@@ -1,0 +1,9 @@
+---
+import '../../../styles/lectura.css';
+import Base from '../../../layouts/Base.astro';
+import ListaNotas from '../../../components/ListaNotas.astro';
+import { posts, autores } from '../../../lib/blog';
+export const getStaticPaths = () => Object.entries(autores).map(([k, a]) => ({ params: { autor: k }, props: { a, k } }));
+const { a, k } = Astro.props;
+---
+<Base title={a.name}><div class="wrap pagina"><h1>{a.name}</h1><p class="lead">{a.title}</p><ListaNotas posts={posts.filter((p) => p.data.authors.includes(k))} /></div></Base>

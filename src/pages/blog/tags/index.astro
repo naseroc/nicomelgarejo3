@@ -1,0 +1,6 @@
+---
+import '../../../styles/lectura.css';
+import Base from '../../../layouts/Base.astro';
+import { tags } from '../../../lib/blog';
+---
+<Base title="Etiquetas"><div class="wrap pagina"><h1>Etiquetas</h1><p class="etiquetas">{tags.map((t) => <a href={`/blog/tags/${t.slug}`}>{t.label} ({t.posts.length})</a>)}</p></div></Base>

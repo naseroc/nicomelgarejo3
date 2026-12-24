@@ -1,0 +1,51 @@
+---
+import '@fontsource-variable/albert-sans/wght.css';
+import '../styles/global.css';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import Medicion from '../components/Medicion.astro';
+import { SITIO } from '../lib/sitio';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  tipo?: 'website' | 'article';
+  fecha?: Date;
+  keywords?: string[];
+  datos?: Record<string, unknown>;
+  indexar?: boolean;
+}
+const { title, description = SITIO.descripcion, image = SITIO.imagen, tipo = 'website', fecha, keywords = [], datos, indexar = true } = Astro.props;
+const url = new URL(Astro.url.pathname.replace(/(?<=.)\/$/, ''), Astro.site);
+---
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title ? `${title} | ${SITIO.nombre}` : `${SITIO.nombre} | ${SITIO.marca}`}</title>
+    <meta name="description" content={description} />
+    {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
+    {indexar ? <link rel="canonical" href={url} /> : <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="Notas de Nico Melgarejo" />
+    <meta property="og:title" content={title ?? SITIO.nombre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:locale" content="es_CL" />
+    {fecha && <meta property="article:published_time" content={fecha.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {datos && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...datos }).replace(/</g, '\\u003c')} />}
+    <slot name="head" />
+    <Medicion />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <Cabecera />
+    <main id="contenido"><slot /></main>
+    <Pie />
+  </body>
+</html>
