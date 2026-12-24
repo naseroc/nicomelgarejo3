@@ -40,7 +40,7 @@ El dominio ya usa los servidores de Cloudflare, así que solo cambia a dónde ap
 
 1. En el dominio, abre **DNS > Records** y guarda una copia con **Export**. Anota también qué registros tienen el proxy activado (nube naranja).
 2. Deja abierta en otra pestaña la página del proyecto donde se agregan dominios: **Domains > Add Domain**, o **Settings > Domains & Routes > Add > Custom domain**.
-3. Si el dominio aparece en **Custom domains** de un proyecto antiguo de Pages, quítalo primero de ahí. Después borra solo los registros `A`, `AAAA` o `CNAME` cuyo nombre sea `nicomelgarejo.com` o `@`.
+3. Borra solo los registros `A`, `AAAA` o `CNAME` cuyo nombre sea `nicomelgarejo.com` o `@`. Si el dominio aparece en **Custom domains** de un proyecto antiguo de Pages, quítalo de ahí justo después.
 4. De inmediato, agrega `nicomelgarejo.com` en la otra pestaña. Entre estos dos pasos el sitio puede fallar un momento.
 5. Para `www`, deja su registro con el proxy activado y crea en **Rules** una regla con la plantilla **Redirect from WWW to root**. En **SSL/TLS > Edge Certificates**, confirma que **Always Use HTTPS** esté activado.
 6. Agrega el dominio también a `wrangler.jsonc`, para que quede escrito en el repositorio:
@@ -55,7 +55,7 @@ Comprueba `https://nicomelgarejo.com`, una clase con figuras, `http://www.nicome
 
 1. Si ya hiciste el punto 6, quita la línea `routes` y espera a que termine esa publicación. Si no, la siguiente volvería a tomar el dominio.
 2. Quita el dominio del proyecto y desactiva la regla de `www`.
-3. Repón los registros de tu copia, con el proxy como estaba.
+3. Repón los registros de tu copia, con el proxy como estaba. Si el dominio estaba en un proyecto de Pages, agrégalo ahí de nuevo.
 
 ## 5. Dejar el repositorio privado
 
