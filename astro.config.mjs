@@ -11,7 +11,8 @@ import { rehypeMathJax } from './src/lib/rehype-mathjax.mjs';
 export default defineConfig({
   site: 'https://nicomelgarejo.com',
   // Las direcciones quedan iguales a las del sitio anterior: docs/x/index.html, enlazadas sin barra final.
-  build: { format: 'directory' },
+  // Archivos «página.html» y no carpetas: así Cloudflare sirve /página sin barra final, tanto en Pages como en Workers.
+  build: { format: 'file' },
   trailingSlash: 'ignore',
   // El procesador por defecto de Astro 7 no ejecuta plugins de remark/rehype, y las fórmulas dependen de ellos.
   markdown: {

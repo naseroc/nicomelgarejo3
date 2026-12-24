@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-const aqui = Astro.url.pathname;
+const aqui = Astro.url.pathname.replace(/\.html$/, '');
 const menu = [
   ['Proyectos', '/proyectos'],
   ['Notas', '/blog'],

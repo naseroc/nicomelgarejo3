@@ -27,7 +27,7 @@ import Base from '../layouts/Base.astro';
       estado.textContent = r.results.length ? `${r.results.length} ${r.results.length === 1 ? 'resultado' : 'resultados'}` : `No encontré "${texto}". Prueba con otra palabra.`;
       res.replaceChildren(...datos.map((d) => {
         const li = document.createElement('li'), a = document.createElement('a'), h = document.createElement('h2'), p = document.createElement('p'), div = document.createElement('div');
-        a.href = d.url.replace(/(.)\/$/, '$1');
+        a.href = d.url.replace(/\.html$|(?<=.)\/$/, '');
         a.textContent = d.meta.title;
         p.innerHTML = d.excerpt;
         h.append(a); div.append(h, p); li.append(div);

@@ -17,7 +17,7 @@ interface Props {
   indexar?: boolean;
 }
 const { title, description = SITIO.descripcion, image = SITIO.imagen, tipo = 'website', fecha, keywords = [], datos, indexar = true } = Astro.props;
-const url = new URL(Astro.url.pathname.replace(/(?<=.)\/$/, ''), Astro.site);
+const url = new URL(Astro.url.pathname.replace(/\.html$|(?<=.)\/$/, ''), Astro.site);
 ---
 <!doctype html>
 <html lang="es-CL">
