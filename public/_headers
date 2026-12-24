@@ -7,6 +7,9 @@
 /_astro/*
   Cache-Control: public, max-age=3600
 
-# La dirección de prueba no debe aparecer en los buscadores.
+# Las direcciones de prueba no deben aparecer en los buscadores.
+https://:proyecto.pages.dev/*
+  X-Robots-Tag: noindex
+
 https://:sitio.:cuenta.workers.dev/*
   X-Robots-Tag: noindex

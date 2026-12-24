@@ -8,7 +8,7 @@ Haz los pasos en este orden. El sitio actual sigue funcionando hasta el paso 4.
 
 Cloudflare publica desde `main`, así que el sitio nuevo tiene que estar ahí antes de conectar nada.
 
-Antes, en GitHub, abre **Settings > Pages** y confirma que diga **Deploy from a branch** con la rama `gh-pages`. Si es así, cambiar `main` no toca el sitio actual. Si no, detente: el sitio se publica desde otro lugar.
+Antes, en GitHub, abre **Settings > Pages** y confirma que diga **Deploy from a branch** con la rama `gh-pages`. Revisa también en Cloudflare, en **Workers & Pages**, si hay un proyecto antiguo de Pages conectado a este repositorio: también compila cuando cambia `main`. Si el sitio actual sale de ahí, pausa primero sus publicaciones automáticas en **Settings > Build > Branch control**.
 
 ## 2. Conectar el repositorio
 
@@ -40,7 +40,7 @@ El dominio ya usa los servidores de Cloudflare, así que solo cambia a dónde ap
 
 1. En el dominio, abre **DNS > Records** y guarda una copia con **Export**. Anota también qué registros tienen el proxy activado (nube naranja).
 2. Deja abierta en otra pestaña la página del proyecto donde se agregan dominios: **Domains > Add Domain**, o **Settings > Domains & Routes > Add > Custom domain**.
-3. Borra solo los registros `A`, `AAAA` o `CNAME` cuyo nombre sea `nicomelgarejo.com` o `@`.
+3. Si el dominio aparece en **Custom domains** de un proyecto antiguo de Pages, quítalo primero de ahí. Después borra solo los registros `A`, `AAAA` o `CNAME` cuyo nombre sea `nicomelgarejo.com` o `@`.
 4. De inmediato, agrega `nicomelgarejo.com` en la otra pestaña. Entre estos dos pasos el sitio puede fallar un momento.
 5. Para `www`, deja su registro con el proxy activado y crea en **Rules** una regla con la plantilla **Redirect from WWW to root**. En **SSL/TLS > Edge Certificates**, confirma que **Always Use HTTPS** esté activado.
 6. Agrega el dominio también a `wrangler.jsonc`, para que quede escrito en el repositorio:
@@ -59,7 +59,7 @@ Comprueba `https://nicomelgarejo.com`, una clase con figuras, `http://www.nicome
 
 ## 5. Dejar el repositorio privado
 
-Espera unos días con el sitio nuevo funcionando. En el plan gratuito de GitHub, al volver privado un repositorio se apaga su sitio de GitHub Pages, y ya no podrías volver atrás.
+Espera unos días con el sitio nuevo funcionando. Si había un proyecto antiguo de Pages, desconéctalo del repositorio o elimínalo. En el plan gratuito de GitHub, al volver privado un repositorio se apaga su sitio de GitHub Pages, y ya no podrías volver atrás.
 
 En GitHub: **Settings > General > Danger Zone > Change repository visibility**. Lo que ya fue público pudo haberse copiado: hacerlo privado protege lo nuevo.
 
