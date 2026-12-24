@@ -25,6 +25,4 @@ export default defineConfig({
     mdx(),
     sitemap({ filter: (u) => !u.includes('/buscar'), serialize: (i) => ({ ...i, url: i.url.replace(/(?<=\.com\/.+)\/$/, '') }) }),
   ],
-  // Páginas de relleno de la plantilla antigua.
-  redirects: { '/markdown-page': '/', '/resoluciones/prueba': '/docs/intro' },
 });

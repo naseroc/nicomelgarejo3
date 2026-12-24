@@ -8,7 +8,9 @@ import path from 'node:path';
 const R = path.resolve(import.meta.dirname, '..'), errores = [];
 if (fs.existsSync(`${R}/.env`)) process.loadEnvFile(`${R}/.env`);
 const walk = (d) => (fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])) : []);
-const terminos = (process.env.TERMINOS_PROHIBIDOS ?? '').split('|').map((s) => s.trim()).filter(Boolean);
+// Sin las comillas que se cuelan al copiar el valor desde .env: con ellas, el primer y el último término no se detectarían.
+const terminos = (process.env.TERMINOS_PROHIBIDOS ?? '').trim().replace(/^(["'])(.*)\1$/s, '$2').split('|').map((s) => s.trim()).filter(Boolean);
+if (process.env.WORKERS_CI && !terminos.length) errores.push('falta el secreto TERMINOS_PROHIBIDOS en Cloudflare (Settings > Build > Build variables and secrets)');
 
 for (const f of walk(`${R}/proyectos`).filter((f) => /\.mdx?$/.test(f) && !path.basename(f).startsWith('_') && !f.includes('/_privado/'))) {
   const v = fs.readFileSync(f, 'utf8').match(/^visibilidad:\s*(\S+)/m)?.[1];

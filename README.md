@@ -20,6 +20,10 @@ Las fórmulas van entre `$...$` o `$$...$$`. MathJax 4 las convierte en dibujos 
 
 Los mini ensayos usan `<PAESQuiz ... />`, sin importar nada. En ellos, el signo peso de un precio se escribe `\\$36.000`, y una fórmula mal escrita o una clave que no existe detienen la publicación.
 
+## Publicación
+
+El sitio se publica en Cloudflare con la configuración de `wrangler.jsonc`. Los pasos están en [PUBLICAR.md](PUBLICAR.md).
+
 ## Material reservado
 
 **Este repositorio es público, y su historial también.** Un borrador que subas queda visible aunque después lo borres, incluso en una rama o con `borrador: true`.

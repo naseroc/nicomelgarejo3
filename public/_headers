@@ -1,0 +1,12 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Una hora, no más: esta regla también se aplica a los 404, y uno momentáneo durante una publicación quedaría guardado.
+/_astro/*
+  Cache-Control: public, max-age=3600
+
+# La dirección de prueba no debe aparecer en los buscadores.
+https://:sitio.:cuenta.workers.dev/*
+  X-Robots-Tag: noindex

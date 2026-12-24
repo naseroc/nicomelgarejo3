@@ -2,6 +2,7 @@
 /dist
 /.astro
 /.cache
+/.wrangler
 
 # Borradores que no deben llegar nunca al repositorio público
 _privado/
