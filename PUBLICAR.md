@@ -14,7 +14,7 @@ En [Workers y Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages
 | Comando de compilación | `npm run build` |
 | Directorio de salida | `dist` |
 | Rama de producción | `main` |
-| Secreto `TERMINOS_PROHIBIDOS` | En Producción y en Vista previa |
+| Secreto `TERMINOS_PROHIBIDOS` | En Producción y en Vista previa, por separado |
 
 El secreto lleva los nombres que nunca deben aparecer, separados por `|` y sin comillas: `cliente x|proyecto y`. Es la misma lista del archivo `.env`. Si falta, no se publica nada.
 
